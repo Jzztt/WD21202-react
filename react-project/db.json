@@ -1,3 +1,10 @@
 {
-    "students": []
+  "students": [
+    {
+      "name": "Le Van Hien",
+      "email": "hienlv12@fpt.edu.vn",
+      "mssv": "GCH17569",
+      "id": 1
+    }
+  ]
 }

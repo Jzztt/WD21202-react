@@ -1,5 +1,5 @@
 import axios from "axios"
-export  interface IStudent {
+export interface IStudent {
     name: string;
     email: string;
     mssv: string;
@@ -13,6 +13,13 @@ const createStudent = async (studentData: IStudent) => {
         console.log(error)
     }
 }
+
+const fetchStudents = async (): Promise<IStudent[]> => {
+    const { data } = await axios.get<IStudent[]>(`${API_URL}/students`)
+    return data
+}
+
 export const ProductService = {
-    createStudent
+    createStudent,
+    fetchStudents
 }
