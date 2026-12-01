@@ -1,15 +1,24 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React from "react";
-import { ProductService } from "../services/Product";
-import { Table } from "antd";
+import { StudentService, type IStudent } from "../services/Student";
+import { Button, Popconfirm, Table } from "antd";
 
 const Students = () => {
-  const {
-    data: students,
-  } = useQuery({
+  const queryClient = useQueryClient();
+  const { data: students } = useQuery({
     queryKey: ["students"],
-    queryFn: ProductService.fetchStudents,
+    queryFn: StudentService.fetchStudents,
   });
+  const mutation = useMutation({
+    mutationFn: StudentService.deleteStudent,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["students"] });
+    }
+  })
+
+  const handleDelete = (id: number) => async () => {
+    mutation.mutate(id);
+  }
 
   const columns = [
     {
@@ -27,10 +36,24 @@ const Students = () => {
       dataIndex: "mssv",
       key: "mssv",
     },
+    {
+      title: "Actions",
+      render: (_: undefined, student: IStudent) => (
+        <div>
+          <Popconfirm
+            title="Delete the student"
+            description="Are you sure to delete this student?"
+            onConfirm={handleDelete(student.id)}
+          >
+            <Button type="primary" danger>Delete</Button>
+          </Popconfirm>
+        </div>
+      ),
+    },
   ];
   return (
     <div>
-      <Table dataSource={students} columns={columns} />
+      <Table dataSource={students} columns={columns} rowKey="id" />
     </div>
   );
 };

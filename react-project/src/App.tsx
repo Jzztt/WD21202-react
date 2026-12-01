@@ -20,8 +20,6 @@ function App() {
         <Route path="/event" element={<EventHandling />} />
         <Route path="/create-student" element={<FormCreateStudent />} />
         <Route path="/students" element={<Students />} />
-
-
       </Routes>
     </>
   );

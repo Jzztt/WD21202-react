@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, Form, Input } from "antd";
-import { ProductService, type IStudent } from "../services/Product";
+import { StudentService, type IStudent } from "../services/Student";
 
 const FormCreateStudent = () => {
   const queryClient = useQueryClient()
   const mutation = useMutation({
-    mutationFn: ProductService.createStudent,
+    mutationFn: StudentService.createStudent,
     onSuccess: () => {
       // Invalidate and refetch
       queryClient.invalidateQueries({ queryKey: ['students'] })

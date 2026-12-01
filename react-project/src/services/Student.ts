@@ -1,12 +1,13 @@
 import axios from "axios"
 export interface IStudent {
+    id: number;
     name: string;
     email: string;
     mssv: string;
 }
 
 const API_URL = "http://localhost:3000";
-const createStudent = async (studentData: IStudent) => {
+const createStudent = async (studentData: Omit<IStudent, "id">) => {
     try {
         await axios.post(`${API_URL}/students`, studentData)
     } catch (error) {
@@ -19,7 +20,13 @@ const fetchStudents = async (): Promise<IStudent[]> => {
     return data
 }
 
-export const ProductService = {
+const deleteStudent = async (id: number): Promise<IStudent> => {
+    const { data } = await axios.delete<IStudent>(`${API_URL}/students/${id}`)
+    return data
+}
+
+export const StudentService = {
     createStudent,
-    fetchStudents
+    fetchStudents,
+    deleteStudent
 }
