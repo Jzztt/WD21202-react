@@ -20,6 +20,16 @@ const fetchStudents = async (): Promise<IStudent[]> => {
     return data
 }
 
+const getStudentById = async (id: number): Promise<IStudent> => {
+    const { data } = await axios.get<IStudent>(API_URL + "/students/" + id)
+    return data
+}
+
+const updateStudent = async (studentData: Omit<IStudent,"id">,id:Number): Promise<IStudent> => {
+    const { data } = await axios.put<IStudent>(`${API_URL}/students/${id}`, studentData)
+    return data
+}
+
 const deleteStudent = async (id: number): Promise<IStudent> => {
     const { data } = await axios.delete<IStudent>(`${API_URL}/students/${id}`)
     return data
@@ -28,5 +38,7 @@ const deleteStudent = async (id: number): Promise<IStudent> => {
 export const StudentService = {
     createStudent,
     fetchStudents,
+    getStudentById,
+    updateStudent,
     deleteStudent
 }

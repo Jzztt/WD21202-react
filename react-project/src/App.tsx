@@ -7,6 +7,7 @@ import ListRender from "./components/ListRender";
 import Product from "./components/Product";
 import StateComponent from "./components/StateComponent";
 import Students from "./components/Students";
+import FormUpdateStudent from "./components/FormUpdateStudent";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/event" element={<EventHandling />} />
         <Route path="/create-student" element={<FormCreateStudent />} />
         <Route path="/students" element={<Students />} />
+        <Route path="/update-student/:id" element={<FormUpdateStudent />} />
       </Routes>
     </>
   );
