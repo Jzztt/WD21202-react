@@ -8,6 +8,7 @@ import Product from "./components/Product";
 import StateComponent from "./components/StateComponent";
 import Students from "./components/Students";
 import FormUpdateStudent from "./components/FormUpdateStudent";
+import Register from "./components/Register";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/create-student" element={<FormCreateStudent />} />
         <Route path="/students" element={<Students />} />
         <Route path="/update-student/:id" element={<FormUpdateStudent />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </>
   );

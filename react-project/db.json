@@ -6,5 +6,12 @@
       "mssv": "GCH17569",
       "id": 1
     }
+  ],
+  "users": [
+    {
+      "email": "hienlv12@fpt.edu.vn",
+      "password": "$2a$10$LAkfaVUjJHbK/39sj72bB.w.CkRJrJE2ZGRDx.JzBApp5AY7w88Pu",
+      "id": 1
+    }
   ]
 }
